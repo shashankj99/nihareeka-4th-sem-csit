@@ -224,7 +224,7 @@ def print_menu():
  
 def main():
     tasks = load_tasks()
-    print(f"\n  📂 Loaded {len(tasks)} task(s) from {DATA_FILE}")
+    print(f"\n  Loaded {len(tasks)} task(s) from {DATA_FILE}")
  
     while True:
         print_menu()
