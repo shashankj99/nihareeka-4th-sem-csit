@@ -88,7 +88,7 @@ def view_tasks(tasks, filter_by=None):
         print("  Showing: All tasks\n")
  
     if not filtered:
-        print("  📭 No tasks found.")
+        print("   No tasks found.")
         return
  
     # Group by priority
@@ -103,7 +103,7 @@ def view_tasks(tasks, filter_by=None):
  
     total = len(tasks)
     done = sum(1 for t in tasks if t["done"])
-    print(f"  📊 Progress: {done}/{total} completed", end="")
+    print(f"  Progress: {done}/{total} completed", end="")
     if total > 0:
         pct = round(done / total * 100)
         bar = "█" * (pct // 5) + "░" * (20 - pct // 5)
@@ -122,16 +122,16 @@ def complete_task(tasks):
         idx = int(input("  Enter task number to complete: ")) - 1
         if 0 <= idx < len(tasks):
             if tasks[idx]["done"]:
-                print("  ℹ️  Task already completed.")
+                print("   Task already completed.")
             else:
                 tasks[idx]["done"] = True
                 tasks[idx]["completed_at"] = datetime.now().strftime("%Y-%m-%d %H:%M")
                 save_tasks(tasks)
-                print(f"  ✅ Marked done: \"{tasks[idx]['title']}\"")
+                print(f"   Marked done: \"{tasks[idx]['title']}\"")
         else:
-            print("  ❌ Invalid task number.")
+            print("   Invalid task number.")
     except ValueError:
-        print("  ❌ Please enter a valid number.")
+        print("   Please enter a valid number.")
  
  
 def delete_task(tasks):
@@ -145,11 +145,11 @@ def delete_task(tasks):
         if 0 <= idx < len(tasks):
             removed = tasks.pop(idx)
             save_tasks(tasks)
-            print(f"  🗑️  Deleted: \"{removed['title']}\"")
+            print(f"    Deleted: \"{removed['title']}\"")
         else:
-            print("  ❌ Invalid task number.")
+            print("   Invalid task number.")
     except ValueError:
-        print("  ❌ Please enter a valid number.")
+        print("   Please enter a valid number.")
  
  
 def edit_task(tasks):
@@ -172,11 +172,11 @@ def edit_task(tasks):
                 task["category"] = new_cat
  
             save_tasks(tasks)
-            print("  ✏️  Task updated.")
+            print("   Task updated.")
         else:
-            print("  ❌ Invalid task number.")
+            print("  Invalid task number.")
     except ValueError:
-        print("  ❌ Please enter a valid number.")
+        print("  Please enter a valid number.")
  
  
 def clear_completed(tasks):
@@ -188,7 +188,7 @@ def clear_completed(tasks):
         save_tasks(tasks)
         print(f"  🧹 Removed {removed} completed task(s).")
     else:
-        print("  ℹ️  No completed tasks to remove.")
+        print("  No completed tasks to remove.")
  
  
 def search_tasks(tasks):
@@ -207,7 +207,7 @@ def search_tasks(tasks):
  
 def print_menu():
     print("\n" + "=" * 48)
-    print("       📝  TO-DO LIST MANAGER")
+    print("       TO-DO LIST MANAGER")
     print("=" * 48)
     print("  [1] View all tasks")
     print("  [2] View pending tasks")
@@ -249,10 +249,10 @@ def main():
         elif choice == "9":
             clear_completed(tasks)
         elif choice == "0":
-            print("\n  👋 Goodbye! Your tasks are saved.\n")
+            print("\n  Goodbye! Your tasks are saved.\n")
             break
         else:
-            print("  ⚠️  Invalid option. Please choose 0–9.")
+            print("  Invalid option. Please choose 0–9.")
  
  
 if __name__ == "__main__":
